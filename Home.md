@@ -1,5 +1,6 @@
 Welcome to the Generative-AI wiki!
 
+# In this work AI starts improvising data and photos with noise as input
 # MNIST for Generative AI
 
 import numpy as np
@@ -15,7 +16,7 @@ from tensorflow.keras.optimizers import Adam
 X_train = X_train / 255.0  # Normalize pixel values between 0 and 1
 X_train = X_train.reshape(X_train.shape[0], 28, 28, 1)
 
-# Define the generator model
+#Define the generator model
 def build_generator(latent_dim):
     generator = Sequential()
     generator.add(Dense(128, input_dim=latent_dim))
@@ -24,7 +25,7 @@ def build_generator(latent_dim):
     generator.add(Reshape((28, 28, 1)))
     return generator
 
-# Define the discriminator model
+#Define the discriminator model
 def build_discriminator():
     discriminator = Sequential()
     discriminator.add(Flatten(input_shape=(28, 28, 1)))
@@ -37,7 +38,7 @@ def build_discriminator():
 discriminator = build_discriminator()
 discriminator.compile(loss='binary_crossentropy', optimizer=Adam(lr=0.0002, beta_1=0.5), metrics=['accuracy'])
 
-# Compile the combined GAN model
+#Compile the combined GAN model
 latent_dim = 100
 generator = build_generator(latent_dim)
 discriminator.trainable = False
@@ -68,7 +69,7 @@ def train_gan(X_train, latent_dim, epochs=100, batch_size=128):
             print(f'Epoch {epoch}, Discriminator Loss: {d_loss[0]}, Generator Loss: {g_loss}')
             save_generated_images(epoch, generator)
 
-# Define a function to save generated images
+#Define a function to save generated images
 def save_generated_images(epoch, generator, examples=100, dim=(10, 10), figsize=(10, 10)):
     noise = np.random.normal(0, 1, (examples, latent_dim))
     generated_images = generator.predict(noise)
@@ -83,7 +84,7 @@ def save_generated_images(epoch, generator, examples=100, dim=(10, 10), figsize=
     plt.savefig(f'gan_generated_image_epoch_{epoch}.png')
     plt.close()
 
-# Train the GAN
+#Train the GAN
 train_gan(X_train, latent_dim, epochs=10000, batch_size=128)
 
 
@@ -102,7 +103,7 @@ def generate_images(generator, latent_dim, num_images):
 # Example: Generate 10 new images
 new_images = generate_images(generator, latent_dim, 10)
 
-# Resize the images using bicubic interpolation
+#Resize the images using bicubic interpolation
 
 resized_images = np.zeros((len(new_images), 28,28))
 for i, image in enumerate(new_images):
@@ -129,14 +130,14 @@ def discriminate_images(discriminator, images):
     predictions = discriminator.predict(images)
     return predictions
 
-# Example: Discriminate the new images
+#Example: Discriminate the new images
 predictions = discriminate_images(discriminator, new_images)
 print(predictions)
 
 <img width="852" alt="Screenshot 2024-02-13 at 2 12 28 PM" src="https://github.com/mousavibehnam85/Generative-AI/assets/154640858/b1277f8d-53d6-430a-b95e-afdb6b9fb7c2">
 
 
-# We do some training for CIFAR100 but we choose few classes since training length is an issue
+# We do training for CIFAR100 but we choose few classes since training length is an issue
 
 import numpy as np
 import matplotlib.pyplot as plt
@@ -157,7 +158,7 @@ train_images = train_images[selected_indices]
 train_labels = train_labels[selected_indices]
 
 
-# Define the generator model
+#Define the generator model
 def build_generator(latent_dim):
     generator = Sequential()
     generator.add(Dense(128, input_dim=latent_dim))
@@ -166,7 +167,7 @@ def build_generator(latent_dim):
     generator.add(Reshape((32, 32, 3)))
     return generator
 
-# Define the discriminator model
+#Define the discriminator model
 def build_discriminator():
     discriminator = Sequential()
     discriminator.add(Flatten(input_shape=(32, 32, 3)))
@@ -175,11 +176,11 @@ def build_discriminator():
     discriminator.add(Dense(1, activation='sigmoid'))
     return discriminator
 
-# Compile the discriminator model
+#Compile the discriminator model
 discriminator = build_discriminator()
 discriminator.compile(loss='binary_crossentropy', optimizer=Adam(lr=0.0002, beta_1=0.5), metrics=['accuracy'])
 
-# Compile the combined GAN model
+#Compile the combined GAN model
 latent_dim = 100
 generator = build_generator(latent_dim)
 discriminator.trainable = False
@@ -214,12 +215,12 @@ def train_gan(train_images, latent_dim, epochs=500, batch_size=128):
 
         
 
-        # Check if precision meets desired threshold
+        #Check if precision meets desired threshold
         if precision >= 0.999:
             print(f'Reached desired precision desired at epoch {epoch}')
             break
 
-# Train the GAN
+#Train the GAN
 train_gan(train_images, latent_dim, epochs=2000, batch_size=128)
 
 
@@ -235,7 +236,7 @@ def generate_images(generator, latent_dim, num_images):
     return generated_images
 
 
-# Example: Generate 10 new images
+#Example: Generate 10 new images
 new_images = generate_images(generator, latent_dim, 10)
 
 # Print new images and their discriminator predictions
@@ -257,7 +258,7 @@ def discriminate_images(discriminator, images):
     predictions = discriminator.predict(images)
     return predictions
 
-# Example: Discriminate the new images
+#Example: Discriminate the new images
 predictions = discriminate_images(discriminator, new_images)
 print(predictions)
 
