@@ -244,7 +244,9 @@ for i in range(len(new_images)):
     plt.title(f'Generated Image {i+1}')
     plt.axis('off')
     plt.show()
-<img width="578" alt="Screenshot 2024-02-13 at 2 14 28 PM" src="https://github.com/mousavibehnam85/Generative
+<img width="573" alt="Screenshot 2024-02-13 at 2 16 56 PM" src="https://github.com/mousavibehnam85/Generative-AI/assets/154640858/59473b30-337d-4fcf-8c10-73dc1e5b1eaa">
+
+
 
 
 # Discriminate images
